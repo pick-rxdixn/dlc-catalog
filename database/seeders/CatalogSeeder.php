@@ -124,25 +124,15 @@ class CatalogSeeder extends Seeder
             'Automatron' => 'В Содружестве появляются опасные роботы, связанные с загадочным Механистом. Игроку предстоит раскрыть причины их появления, сражаться с механическими противниками, собирать детали и создавать собственных роботов-компаньонов с различным вооружением и оборудованием.',
         ];
 
-        foreach ($descriptions as $title => $description) {
-            Dlc::where('title', $title)->update([
-                'full_description' => $description,
-            ]);
-        }
-
-        foreach ($images as $title => $filename) {
-            Dlc::where('title', $title)->update([
-                'image' => '/images/dlcs/' . $filename,
-            ]);
-        }
-
         foreach ($dlcs as [$game, $category, $title, $description]) {
-            Dlc::firstOrCreate([
+            Dlc::updateOrCreate([
                 'game_id' => $game->id,
                 'title' => $title,
             ], [
                 'category_id' => $category->id,
                 'description' => $description,
+                'full_description' => $descriptions[$title],
+                'image' => '/images/dlcs/' . $images[$title],
             ]);
         }
 
